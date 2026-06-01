@@ -15,8 +15,8 @@ const Experience: React.FC = () => {
           </h3>
           <div className="relative border-l border-slate-800 ml-3 space-y-12">
             {EXPERIENCES.map((exp, index) => (
-              <div key={exp.id} className="relative pl-8 md:pl-12 break-inside-avoid">
-                <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-slate-900"></span>
+              <div key={exp.id} className="relative pl-8 md:pl-12 break-inside-avoid group transition-all duration-300 hover:translate-x-2">
+                <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-slate-900 group-hover:scale-150 transition-transform"></span>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
                     <h4 className="text-xl font-bold text-white">{exp.role}</h4>
                     <span className="inline-flex items-center text-sm text-primary font-medium mt-1 sm:mt-0">
@@ -24,7 +24,19 @@ const Experience: React.FC = () => {
                         {exp.period}
                     </span>
                 </div>
-                <h5 className="text-lg text-slate-300 mb-4 font-medium">{exp.company}</h5>
+                <h5 className="text-lg text-slate-300 mb-4 font-medium flex items-center">
+                  {exp.company}
+                  {exp.id === 'exp-storeyako' && (
+                    <a
+                      href="https://www.storeyako.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-2 text-primary hover:underline text-sm no-print"
+                    >
+                      Visit site
+                    </a>
+                  )}
+                </h5>
                 <p className="text-slate-400 leading-relaxed mb-4">
                   {exp.description}
                 </p>
