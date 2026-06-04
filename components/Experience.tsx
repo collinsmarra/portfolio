@@ -15,8 +15,8 @@ const Experience: React.FC = () => {
           </h3>
           <div className="relative border-l border-slate-800 ml-3 space-y-12">
             {EXPERIENCES.map((exp, index) => (
-              <div key={exp.id} className="relative pl-8 md:pl-12 break-inside-avoid">
-                <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-slate-900"></span>
+              <div key={exp.id} className="relative pl-8 md:pl-12 break-inside-avoid group transition-all duration-300 hover:bg-white/5 p-4 rounded-xl -ml-4 md:-ml-6">
+                <span className="absolute -left-[5px] top-6 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-slate-900 group-hover:scale-125 transition-transform"></span>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
                     <h4 className="text-xl font-bold text-white">{exp.role}</h4>
                     <span className="inline-flex items-center text-sm text-primary font-medium mt-1 sm:mt-0">
@@ -31,7 +31,7 @@ const Experience: React.FC = () => {
                 {exp.technologies && (
                   <div className="flex flex-wrap gap-2">
                     {exp.technologies.map(tech => (
-                      <span key={tech} className="px-2.5 py-1 text-xs font-medium rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                      <span key={tech} className="px-2.5 py-1 text-xs font-medium rounded-full bg-slate-800 text-slate-300 border border-slate-700 break-inside-avoid">
                         {tech}
                       </span>
                     ))}
