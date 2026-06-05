@@ -25,6 +25,9 @@ const About: React.FC = () => {
                 <span className="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
                 Full Stack Developer
              </span>
+             <span className="flex items-center bg-sky-500/10 text-sky-500 px-3 py-1 rounded-full text-xs font-bold">
+                Hobbyist
+             </span>
         </div>
       </div>
     </Section>

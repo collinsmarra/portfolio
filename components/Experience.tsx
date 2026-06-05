@@ -24,7 +24,17 @@ const Experience: React.FC = () => {
                         {exp.period}
                     </span>
                 </div>
-                <h5 className="text-lg text-slate-300 mb-4 font-medium">{exp.company}</h5>
+                <h5 className="text-lg text-slate-300 mb-1 font-medium">{exp.company}</h5>
+                {exp.url && (
+                  <a
+                    href={exp.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-primary hover:underline mb-4 inline-block"
+                  >
+                    {exp.url.replace('https://', '')}
+                  </a>
+                )}
                 <p className="text-slate-400 leading-relaxed mb-4">
                   {exp.description}
                 </p>
