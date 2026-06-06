@@ -15,16 +15,29 @@ const Experience: React.FC = () => {
           </h3>
           <div className="relative border-l border-slate-800 ml-3 space-y-12">
             {EXPERIENCES.map((exp, index) => (
-              <div key={exp.id} className="relative pl-8 md:pl-12 break-inside-avoid">
-                <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-slate-900"></span>
+              <div key={exp.id} className="relative pl-8 md:pl-12 break-inside-avoid group transition-all duration-300">
+                <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-slate-900 group-hover:scale-125 transition-transform"></span>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
-                    <h4 className="text-xl font-bold text-white">{exp.role}</h4>
+                    <h4 className="text-xl font-bold text-white group-hover:text-primary transition-colors">{exp.role}</h4>
                     <span className="inline-flex items-center text-sm text-primary font-medium mt-1 sm:mt-0">
                         <Calendar className="mr-1.5 h-3.5 w-3.5" />
                         {exp.period}
                     </span>
                 </div>
-                <h5 className="text-lg text-slate-300 mb-4 font-medium">{exp.company}</h5>
+                <div className="flex items-center mb-4">
+                  <h5 className="text-lg text-slate-300 font-medium mr-3">{exp.company}</h5>
+                  {exp.url && (
+                    <a
+                      href={exp.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary hover:underline text-sm inline-flex items-center"
+                    >
+                      Visit Project
+                      <span className="ml-1">↗</span>
+                    </a>
+                  )}
+                </div>
                 <p className="text-slate-400 leading-relaxed mb-4">
                   {exp.description}
                 </p>
