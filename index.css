@@ -1,3 +1,52 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+
+    body {
+      background-color: white !important;
+      color: black !important;
+    }
+
+    .bg-dark, .bg-card, .bg-slate-900\/50 {
+      background-color: white !important;
+      border-color: #e2e8f0 !important;
+    }
+
+    .text-white, .text-slate-300, .text-slate-400 {
+      color: black !important;
+    }
+
+    .text-primary, .text-secondary {
+      color: #0ea5e9 !important; /* Sky 500 */
+    }
+
+    .border-slate-800, .border-slate-700 {
+      border-color: #e2e8f0 !important;
+    }
+
+    a {
+      text-decoration: none !important;
+      color: #0ea5e9 !important;
+    }
+
+    .shadow-2xl, .shadow-xl, .shadow-lg, .shadow-md {
+      box-shadow: none !important;
+    }
+
+    /* Prevent page breaks inside cards */
+    .break-inside-avoid {
+      break-inside: avoid;
+    }
+
+    section {
+      padding-top: 1rem !important;
+      padding-bottom: 1rem !important;
+    }
+  }
+}

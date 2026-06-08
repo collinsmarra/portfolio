@@ -6,8 +6,7 @@ export const PERSONAL_INFO = {
   location: "Nairobi, Kenya",
   email: "collinskiplagat8@gmail.com",
   phone: "+254 710 655 304",
-  resume: "https://drive.google.com/file/d/1Uum0qKtpTMOer7aUvS2iBaj0aao47kpm/view?usp=sharing",
-  summary: "I am a dedicated Software Developer currently working full-time at Guru Solutions, focusing on building robust .NET applications. I am also actively rebuilding StoreYako.com, a cloud-based inventory management system, leveraging the performance of Rust for the backend and TypeScript for a responsive, modern frontend. I am passionate about creating efficient, scalable software and solving complex technical challenges."
+  summary: "I am a dedicated Software Developer currently working full-time at Guru Solutions, focusing on building robust .NET applications. I am also the creator of StoreYako.com, a cloud-based inventory management system built with Rust and TypeScript. As a passionate hobbyist, I spend my free time creating and working on personal projects, always looking for ways to solve complex technical challenges through elegant code."
 };
 
 export const EXPERIENCES: Experience[] = [
@@ -24,8 +23,9 @@ export const EXPERIENCES: Experience[] = [
     role: "Software Developer",
     company: "StoreYako",
     period: "2023 - Present",
-    description: "Successfully rebuilt the platform, currently in beta testing. Migrated the backend to Rust for high performance and safety, and re-engineered the frontend using TypeScript for a modern, responsive user experience.",
-    technologies: ["Rust", "TypeScript", "React"]
+    description: "Successfully rebuilt the platform using Rust and TypeScript. The system is currently in beta testing mode in my local town, providing efficient inventory management solutions.",
+    technologies: ["Rust", "TypeScript", "React"],
+    url: "https://www.storeyako.com"
   },
   {
     id: "exp-mpesa",
