@@ -5,6 +5,7 @@ export interface Experience {
   period: string;
   description: string;
   technologies?: string[];
+  url?: string;
 }
 
 export interface Project {

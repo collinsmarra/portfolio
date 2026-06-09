@@ -1,7 +1,7 @@
 import React from 'react';
 import Section from './Section';
 import { EXPERIENCES, EDUCATION, AWARDS } from '../constants';
-import { Briefcase, Calendar, GraduationCap } from 'lucide-react';
+import { Briefcase, Calendar, GraduationCap, ExternalLink } from 'lucide-react';
 
 const Experience: React.FC = () => {
   return (
@@ -24,7 +24,19 @@ const Experience: React.FC = () => {
                         {exp.period}
                     </span>
                 </div>
-                <h5 className="text-lg text-slate-300 mb-4 font-medium">{exp.company}</h5>
+                {exp.url ? (
+                  <a
+                    href={exp.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-lg text-slate-300 mb-4 font-medium hover:text-primary transition-colors inline-flex items-center gap-1.5"
+                  >
+                    {exp.company}
+                    <ExternalLink size={16} />
+                  </a>
+                ) : (
+                  <h5 className="text-lg text-slate-300 mb-4 font-medium">{exp.company}</h5>
+                )}
                 <p className="text-slate-400 leading-relaxed mb-4">
                   {exp.description}
                 </p>
