@@ -7,7 +7,7 @@ export const PERSONAL_INFO = {
   email: "collinskiplagat8@gmail.com",
   phone: "+254 710 655 304",
   resume: "https://drive.google.com/file/d/1Uum0qKtpTMOer7aUvS2iBaj0aao47kpm/view?usp=sharing",
-  summary: "I am a dedicated Software Developer currently working full-time at Guru Solutions, focusing on building robust .NET applications. I am also actively rebuilding StoreYako.com, a cloud-based inventory management system, leveraging the performance of Rust for the backend and TypeScript for a responsive, modern frontend. I am passionate about creating efficient, scalable software and solving complex technical challenges."
+  summary: "I am a dedicated Software Developer currently working full-time at Guru Solutions, focusing on building robust applications. I am also the creator of StoreYako.com, a cloud-based inventory management system, leveraging the performance of Rust for the backend and TypeScript for a responsive, modern frontend. In my free time, I am a passionate hobbyist who loves creating and working on personal projects, constantly exploring new ways to solve complex technical challenges."
 };
 
 export const EXPERIENCES: Experience[] = [
@@ -24,8 +24,9 @@ export const EXPERIENCES: Experience[] = [
     role: "Software Developer",
     company: "StoreYako",
     period: "2023 - Present",
-    description: "Successfully rebuilt the platform, currently in beta testing. Migrated the backend to Rust for high performance and safety, and re-engineered the frontend using TypeScript for a modern, responsive user experience.",
-    technologies: ["Rust", "TypeScript", "React"]
+    description: "Successfully rebuilt the platform, which is currently in beta testing in my local town. Migrated the entire backend to Rust for high performance and memory safety, and re-engineered the frontend using TypeScript for a modern, responsive user experience.",
+    technologies: ["Rust", "TypeScript", "React"],
+    url: "https://www.storeyako.com"
   },
   {
     id: "exp-mpesa",
@@ -39,14 +40,14 @@ export const EXPERIENCES: Experience[] = [
 
 export const SKILLS: Skill[] = [
   { name: "Rust", category: "Language" },
-  { name: "C#", category: "Language" },
   { name: "TypeScript", category: "Language" },
+  { name: "C#", category: "Language" },
   { name: "SQL (Postgres)", category: "Language" },
   
+  { name: "Axum", category: "Platform" },
+  { name: "ReactJs", category: "Platform" },
   { name: "ASP.NET Core", category: "Platform" },
   { name: "Blazor", category: "Platform" },
-  { name: "ReactJs", category: "Platform" },
-  { name: "Axum", category: "Platform" },
 
   { name: "Linux", category: "Core" },
 ];

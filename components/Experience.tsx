@@ -1,7 +1,7 @@
 import React from 'react';
 import Section from './Section';
 import { EXPERIENCES, EDUCATION, AWARDS } from '../constants';
-import { Briefcase, Calendar, GraduationCap } from 'lucide-react';
+import { Briefcase, Calendar, GraduationCap, ExternalLink } from 'lucide-react';
 
 const Experience: React.FC = () => {
   return (
@@ -15,23 +15,36 @@ const Experience: React.FC = () => {
           </h3>
           <div className="relative border-l border-slate-800 ml-3 space-y-12">
             {EXPERIENCES.map((exp, index) => (
-              <div key={exp.id} className="relative pl-8 md:pl-12 break-inside-avoid">
-                <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-slate-900"></span>
+              <div key={exp.id} className="relative pl-8 md:pl-12 break-inside-avoid group">
+                <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-slate-900 group-hover:scale-150 transition-transform"></span>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
-                    <h4 className="text-xl font-bold text-white">{exp.role}</h4>
+                    <h4 className="text-xl font-bold text-white group-hover:text-primary transition-colors">{exp.role}</h4>
                     <span className="inline-flex items-center text-sm text-primary font-medium mt-1 sm:mt-0">
                         <Calendar className="mr-1.5 h-3.5 w-3.5" />
                         {exp.period}
                     </span>
                 </div>
-                <h5 className="text-lg text-slate-300 mb-4 font-medium">{exp.company}</h5>
+                <div className="flex items-center mb-4">
+                  <h5 className="text-lg text-slate-300 font-medium">{exp.company}</h5>
+                  {exp.url && (
+                    <a
+                      href={exp.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-2 text-primary hover:text-primary/80 transition-colors"
+                      title="Visit Project"
+                    >
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
+                  )}
+                </div>
                 <p className="text-slate-400 leading-relaxed mb-4">
                   {exp.description}
                 </p>
                 {exp.technologies && (
                   <div className="flex flex-wrap gap-2">
                     {exp.technologies.map(tech => (
-                      <span key={tech} className="px-2.5 py-1 text-xs font-medium rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                      <span key={tech} className="px-2.5 py-1 text-xs font-medium rounded-full bg-slate-800 text-slate-300 border border-slate-700 group-hover:border-primary/30 transition-colors">
                         {tech}
                       </span>
                     ))}
