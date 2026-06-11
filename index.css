@@ -1,3 +1,73 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  .no-print {
+    @apply print:hidden;
+  }
+}
+
+@media print {
+  @page {
+    margin: 2cm;
+    size: auto;
+  }
+
+  body {
+    background-color: white !important;
+    color: black !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* Reset dark mode colors for printing */
+  .bg-dark, .bg-card, .bg-slate-900\/50, .bg-slate-950 {
+    background-color: white !important;
+  }
+
+  .text-white, .text-slate-300, .text-slate-400, .text-slate-500 {
+    color: black !important;
+  }
+
+  .border-slate-700, .border-slate-800, .border-slate-900 {
+    border-color: #e2e8f0 !important;
+  }
+
+  .shadow-2xl, .shadow-lg, .shadow-md, .shadow-xl {
+    box-shadow: none !important;
+  }
+
+  /* Keep primary color for accents if possible, or make it darker for readability */
+  .text-primary {
+    color: #0369a1 !important; /* Sky 700 for better print contrast */
+  }
+
+  .bg-primary {
+    background-color: #0369a1 !important;
+    color: white !important;
+  }
+
+  /* Ensure the grid and layout work well on paper */
+  .grid {
+    display: block !important;
+  }
+
+  .md\:grid-cols-2, .md\:grid-cols-3, .md\:grid-cols-4, .lg\:grid-cols-5 {
+    display: block !important;
+  }
+
+  .gap-6, .gap-8, .gap-12 {
+    gap: 1rem !important;
+  }
+
+  section {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+    page-break-inside: avoid;
+  }
+
+  .break-inside-avoid {
+    break-inside: avoid;
+  }
+}
