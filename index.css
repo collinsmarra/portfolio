@@ -1,3 +1,56 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  .no-print {
+    @apply print:hidden;
+  }
+}
+
+@media print {
+  body {
+    @apply bg-white text-black;
+  }
+
+  .bg-dark, .bg-card, .bg-slate-900\/50 {
+    @apply bg-white !important;
+  }
+
+  .text-slate-300, .text-slate-400, .text-slate-500, .text-white {
+    @apply text-black !important;
+  }
+
+  .text-primary {
+    @apply text-sky-600 !important;
+  }
+
+  .border-slate-800, .border-slate-700 {
+    @apply border-gray-200 !important;
+  }
+
+  section {
+    @apply p-0 m-0 mb-8 break-inside-avoid !important;
+  }
+
+  .shadow-2xl, .shadow-lg, .shadow-md {
+    @apply shadow-none !important;
+  }
+
+  /* Specific adjustments for resume layout */
+  #hero {
+    @apply pt-0 min-h-0 !important;
+  }
+
+  #hero .grid {
+    @apply block !important;
+  }
+
+  #hero .order-1 {
+    @apply hidden !important; /* Hide avatar in print */
+  }
+
+  #hero .order-2 {
+    @apply text-left !important;
+  }
+}
