@@ -1,3 +1,39 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  .no-print {
+    @apply print:hidden;
+  }
+}
+
+@media print {
+  body {
+    @apply bg-white text-black;
+  }
+
+  .bg-dark, .bg-card, .bg-slate-900\/50 {
+    @apply bg-white !important;
+  }
+
+  .text-white, .text-slate-300, .text-slate-400 {
+    @apply text-black !important;
+  }
+
+  .border-slate-800, .border-slate-700 {
+    @apply border-gray-200 !important;
+  }
+
+  .shadow-2xl, .shadow-lg, .shadow-md {
+    @apply shadow-none !important;
+  }
+
+  section {
+    @apply p-0 m-0 mb-8 !important;
+  }
+
+  .rounded-2xl, .rounded-xl, .rounded-lg {
+    @apply rounded-none !important;
+  }
+}
