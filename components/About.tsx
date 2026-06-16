@@ -6,8 +6,13 @@ const About: React.FC = () => {
   return (
     <Section id="about" className="bg-dark">
       <div className="bg-card rounded-2xl p-8 md:p-12 border border-slate-800 shadow-2xl relative">
-        <div className="absolute -top-6 left-8 bg-primary text-white px-4 py-2 rounded-lg font-bold shadow-lg shadow-primary/20">
-          About Me
+        <div className="absolute -top-6 left-8 flex gap-3 items-center">
+          <div className="bg-primary text-white px-4 py-2 rounded-lg font-bold shadow-lg shadow-primary/20">
+            About Me
+          </div>
+          <div className="bg-secondary text-white px-3 py-1.5 rounded-lg text-sm font-bold shadow-lg shadow-secondary/20">
+            Hobbyist
+          </div>
         </div>
         <p className="text-lg md:text-xl text-slate-300 leading-relaxed">
           {PERSONAL_INFO.summary}
