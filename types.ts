@@ -4,6 +4,7 @@ export interface Experience {
   company: string;
   period: string;
   description: string;
+  url?: string;
   technologies?: string[];
 }
 
