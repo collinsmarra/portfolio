@@ -1,3 +1,58 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  .no-print {
+    @media print {
+      display: none !important;
+    }
+  }
+}
+
+@media print {
+  body {
+    background-color: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .bg-dark, .bg-slate-900\/50, .bg-card, .bg-slate-950 {
+    background-color: transparent !important;
+  }
+
+  .text-white, .text-slate-300, .text-slate-400, .text-slate-500 {
+    color: black !important;
+  }
+
+  .text-primary, .text-secondary {
+    color: #0ea5e9 !important; /* Keep primary color for headers if desired, or black for more formal */
+  }
+
+  .border-slate-800, .border-slate-700 {
+    border-color: #e2e8f0 !important;
+  }
+
+  .shadow-2xl, .shadow-lg, .shadow-md {
+    box-shadow: none !important;
+  }
+
+  section {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+    page-break-inside: avoid;
+  }
+
+  .min-h-screen {
+    min-height: auto !important;
+  }
+
+  /* Specific adjustments for resume layout */
+  #about {
+    margin-top: 0 !important;
+  }
+
+  .rounded-2xl, .rounded-xl, .rounded-lg {
+    border-radius: 0 !important;
+  }
+}
