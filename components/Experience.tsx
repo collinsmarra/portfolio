@@ -24,7 +24,14 @@ const Experience: React.FC = () => {
                         {exp.period}
                     </span>
                 </div>
-                <h5 className="text-lg text-slate-300 mb-4 font-medium">{exp.company}</h5>
+                <h5 className="text-lg text-slate-300 mb-4 font-medium">
+                  {exp.url ? (
+                    <a href={exp.url} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors inline-flex items-center">
+                      {exp.company}
+                      <span className="ml-1 text-xs no-print">↗</span>
+                    </a>
+                  ) : exp.company}
+                </h5>
                 <p className="text-slate-400 leading-relaxed mb-4">
                   {exp.description}
                 </p>
