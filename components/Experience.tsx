@@ -1,7 +1,7 @@
 import React from 'react';
 import Section from './Section';
 import { EXPERIENCES, EDUCATION, AWARDS } from '../constants';
-import { Briefcase, Calendar, GraduationCap } from 'lucide-react';
+import { Briefcase, Calendar, GraduationCap, ExternalLink } from 'lucide-react';
 
 const Experience: React.FC = () => {
   return (
@@ -15,10 +15,22 @@ const Experience: React.FC = () => {
           </h3>
           <div className="relative border-l border-slate-800 ml-3 space-y-12">
             {EXPERIENCES.map((exp, index) => (
-              <div key={exp.id} className="relative pl-8 md:pl-12 break-inside-avoid">
-                <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-slate-900"></span>
+              <div key={exp.id} className="relative pl-8 md:pl-12 break-inside-avoid group hover:translate-x-1 transition-transform duration-300">
+                <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-slate-900 group-hover:scale-125 transition-transform"></span>
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
-                    <h4 className="text-xl font-bold text-white">{exp.role}</h4>
+                    <div className="flex items-center gap-3">
+                      <h4 className="text-xl font-bold text-white">{exp.role}</h4>
+                      {exp.url && (
+                        <a
+                          href={exp.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary hover:text-primary/80 transition-colors"
+                        >
+                          <ExternalLink className="h-4 w-4" />
+                        </a>
+                      )}
+                    </div>
                     <span className="inline-flex items-center text-sm text-primary font-medium mt-1 sm:mt-0">
                         <Calendar className="mr-1.5 h-3.5 w-3.5" />
                         {exp.period}
