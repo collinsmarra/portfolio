@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, MapPin, ChevronDown, ShieldCheck, Download } from 'lucide-react';
+import { Mail, MapPin, ChevronDown, ShieldCheck, Printer } from 'lucide-react';
 import { PERSONAL_INFO } from '../constants';
 
 const Hero: React.FC = () => {
@@ -15,9 +15,14 @@ const Hero: React.FC = () => {
         <div className="order-2 md:order-1 space-y-8">
           <div className="space-y-2">
             <h2 className="text-primary font-semibold tracking-wide uppercase text-sm">Portfolio</h2>
-            <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight">
-              {PERSONAL_INFO.name}
-            </h1>
+            <div className="flex items-center gap-3">
+              <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight">
+                {PERSONAL_INFO.name}
+              </h1>
+              <span className="hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-secondary/20 text-secondary border border-secondary/30 no-print">
+                Hobbyist
+              </span>
+            </div>
             <p className="text-2xl md:text-3xl text-slate-400 font-medium mb-6">
               {PERSONAL_INFO.title}
             </p>
@@ -35,15 +40,13 @@ const Hero: React.FC = () => {
               <Mail className="mr-2 h-5 w-5" />
               Contact Me
             </a>
-            <a
-              href={PERSONAL_INFO.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center px-6 py-3 border border-slate-700 text-base font-medium rounded-md text-slate-300 bg-transparent hover:bg-slate-800 transition-all duration-300"
+            <button
+              onClick={() => window.print()}
+              className="inline-flex items-center justify-center px-6 py-3 border border-slate-700 text-base font-medium rounded-md text-slate-300 bg-transparent hover:bg-slate-800 transition-all duration-300 no-print"
             >
-              <Download className="mr-2 h-5 w-5" />
-              Download Resume
-            </a>
+              <Printer className="mr-2 h-5 w-5" />
+              Print Resume
+            </button>
           </div>
 
           <div className="flex items-center justify-center md:justify-start space-x-6 text-slate-400 text-sm">
