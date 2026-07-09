@@ -1,10 +1,10 @@
 import React from 'react';
-import { Mail, MapPin, ChevronDown, ShieldCheck, Download } from 'lucide-react';
+import { Mail, MapPin, ChevronDown, ShieldCheck, Printer } from 'lucide-react';
 import { PERSONAL_INFO } from '../constants';
 
 const Hero: React.FC = () => {
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-dark overflow-hidden pt-16">
+    <div className="relative min-h-screen flex items-center justify-center bg-dark overflow-hidden pt-16 py-24">
       {/* Background decoration */}
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 no-print">
         <div className="absolute top-[-10%] right-[-5%] w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
@@ -35,15 +35,13 @@ const Hero: React.FC = () => {
               <Mail className="mr-2 h-5 w-5" />
               Contact Me
             </a>
-            <a
-              href={PERSONAL_INFO.resume}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              onClick={() => window.print()}
               className="inline-flex items-center justify-center px-6 py-3 border border-slate-700 text-base font-medium rounded-md text-slate-300 bg-transparent hover:bg-slate-800 transition-all duration-300"
             >
-              <Download className="mr-2 h-5 w-5" />
-              Download Resume
-            </a>
+              <Printer className="mr-2 h-5 w-5" />
+              Print Resume
+            </button>
           </div>
 
           <div className="flex items-center justify-center md:justify-start space-x-6 text-slate-400 text-sm">
