@@ -23,8 +23,9 @@ export const EXPERIENCES: Experience[] = [
     id: "exp-storeyako",
     role: "Software Developer",
     company: "StoreYako",
+    url: "https://www.storeyako.com",
     period: "2023 - Present",
-    description: "Successfully rebuilt the platform, currently in beta testing. Migrated the backend to Rust for high performance and safety, and re-engineered the frontend using TypeScript for a modern, responsive user experience.",
+    description: "Successfully rebuilt the platform, currently in beta testing in my local town (www.storeyako.com). Migrated the backend to Rust for high performance and safety, and re-engineered the frontend using TypeScript for a modern, responsive user experience.",
     technologies: ["Rust", "TypeScript", "React"]
   },
   {
@@ -39,8 +40,8 @@ export const EXPERIENCES: Experience[] = [
 
 export const SKILLS: Skill[] = [
   { name: "Rust", category: "Language" },
-  { name: "C#", category: "Language" },
   { name: "TypeScript", category: "Language" },
+  { name: "C#", category: "Language" },
   { name: "SQL (Postgres)", category: "Language" },
   
   { name: "ASP.NET Core", category: "Platform" },

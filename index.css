@@ -1,3 +1,51 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  .no-print {
+    @apply print:hidden;
+  }
+}
+
+@media print {
+  body {
+    @apply bg-white text-black;
+  }
+
+  .bg-dark, .bg-slate-900, .bg-slate-950, .bg-card {
+    background-color: white !important;
+  }
+
+  .text-slate-300, .text-slate-400, .text-slate-500, .text-slate-600 {
+    color: #1e293b !important;
+  }
+
+  .text-white {
+    color: black !important;
+  }
+
+  .border-slate-800, .border-slate-700 {
+    border-color: #e2e8f0 !important;
+  }
+
+  .shadow-2xl, .shadow-lg, .shadow-md, .shadow-sm {
+    box-shadow: none !important;
+  }
+
+  section {
+    page-break-inside: avoid;
+    @apply py-8;
+    min-height: auto !important;
+  }
+
+  .min-h-screen {
+    min-height: auto !important;
+  }
+
+  /* Ensure links are visible if needed, but mostly hide them */
+  a:after {
+    content: " (" attr(href) ")";
+    font-size: 0.8rem;
+  }
+}
